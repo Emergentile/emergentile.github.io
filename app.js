@@ -1,6 +1,6 @@
-const commands = `tar -xzf emergentilegui-1-source.tar.gz
-cd Emergentile
-sudo make install-system`;
+const commands = `tar -xzf emergentilegui-2.0-dev-source.tar.gz
+cd Emergentile2
+make preview`;
 
 const themeToggle = document.querySelector('#themeToggle');
 
@@ -70,10 +70,11 @@ document.querySelectorAll('.artifact-link').forEach(async link => {
 // The self-hosted server exposes its local artifact inventory here. This keeps
 // the UI in sync without copying multi-gigabyte ISO/IMG files into the site.
 fetch('/api/downloads').then(response => response.ok ? response.json() : null).then(manifest => {
-  if (!manifest) return;
+  if (!manifest?.artifacts) return;
   const available = new Set(manifest.artifacts.map(item => item.name));
   document.querySelectorAll('.artifact-link').forEach(link => {
     const name = link.getAttribute('href').split('/').pop();
-    setAvailability(link, available.has(name));
+    if (available.has(name)) setAvailability(link, true);
   });
 }).catch(() => {});
+
