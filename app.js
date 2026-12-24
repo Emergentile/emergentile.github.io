@@ -78,3 +78,57 @@ fetch('/api/downloads').then(response => response.ok ? response.json() : null).t
   });
 }).catch(() => {});
 
+
+function orderedParts(files) {
+  const parts = Array.from(files).sort((a,b) => a.name.localeCompare(b.name));
+  if (parts.length !== 2 || parts.some((part,i) =>
+      !part.size || part.name !== 'emergentilegui-1-amd64.hybrid.part-0' + i)) {
+    throw new Error('Choose the original part-00 and part-01 files together. Both must be nonempty.');
+  }
+  return parts;
+}
+
+const saveIso = document.getElementById('save-iso');
+let isoUrl;
+document.getElementById('iso-parts').addEventListener('change', event => {
+  const status = document.getElementById('iso-status');
+  if (isoUrl) URL.revokeObjectURL(isoUrl);
+  saveIso.hidden = true;
+  saveIso.removeAttribute('href');
+  try {
+    const parts = orderedParts(event.target.files);
+    const image = new Blob(parts, {type:'application/octet-stream'});
+    if (image.size !== parts[0].size + parts[1].size) throw new Error('Use the terminal instructions below.');
+    isoUrl = URL.createObjectURL(image);
+    saveIso.href = isoUrl;
+    saveIso.hidden = false;
+    status.textContent = 'Ready to save (' + (image.size / 1048576).toFixed(1) + ' MiB). Verify the checksum after saving.';
+  } catch (error) { status.textContent = error.message; }
+});
+
+// Show direct links only for actual, published, single-file ISO assets.
+fetch('https://api.github.com/repos/Emergentile/emergentile.github.io/releases')
+  .then(response => response.ok ? response.json() : [])
+  .then(releases => {
+    const seen = new Set();
+    for (const release of releases) {
+      if (release.draft) continue;
+      for (const asset of release.assets) {
+        if (!/\.iso$/i.test(asset.name) || !asset.size || asset.state !== 'uploaded' ||
+            !asset.browser_download_url.startsWith('https://github.com/Emergentile/emergentile.github.io/releases/download/')) continue;
+        const arch = asset.name.match(/amd64|arm64|x86_64|aarch64/i)?.[0] || asset.name;
+        if (seen.has(arch)) continue;
+        seen.add(arch);
+        const row = document.createElement('article');
+        row.className = 'download-block';
+        const info = document.createElement('p');
+        info.textContent = release.tag_name + (release.prerelease ? ' (preview)' : '') + ' · ' + asset.name;
+        const link = document.createElement('a');
+        link.className = 'button primary';
+        link.href = asset.browser_download_url;
+        link.textContent = 'Download ISO · ' + (asset.size / 1048576).toFixed(0) + ' MiB';
+        row.append(info, link);
+        document.getElementById('release-isos').append(row);
+      }
+    }
+  }).catch(() => {}); // The version 1 links above remain available offline from the API.

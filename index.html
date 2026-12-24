@@ -8,12 +8,12 @@
   <title>Emergentile 2 — Linux desktop</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.dataset.theme=localStorage.getItem('emergentile-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <header class="nav">
     <a class="wordmark" href="#top" aria-label="Emergentile home"><span class="mark">E</span><span>Emergentile</span></a>
-    <nav aria-label="Main navigation"><a href="#gui">GUI</a><a href="#os">OS</a><a href="#contribute">Contribute</a><a href="#about">About</a><a href="#install">Preview</a></nav>
+    <nav aria-label="Main navigation"><a href="#gui">GUI</a><a href="#os-downloads">OS ISO</a><a href="#contribute">Contribute</a><a href="#about">About</a><a href="#install">Preview</a></nav>
     <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">☾</span></button><a class="nav-download" href="#downloads">Downloads</a></div>
   </header>
 
@@ -25,7 +25,7 @@
         <p class="lead">Pin your favorite apps, scroll between workspaces, and build a desktop widget of your own.</p>
         <div class="hero-actions">
           <a class="button primary" href="#gui-download">Get Emergentile 2</a>
-          <a class="button secondary" href="#install">How to preview</a>
+          <a class="button secondary" href="#os-downloads">Download OS ISO</a>
         </div>
         <a class="legacy-link" href="#version-1">Looking for version 1? Go to Downloads ↓</a>
       </div>
@@ -53,7 +53,7 @@
     </section>
 
     <section class="downloads" id="downloads">
-      <div class="section-head"><div><p class="kicker">DOWNLOADS</p><h2>Choose a version.</h2></div><p>Version 2 is a desktop source preview. For a bootable system, choose a version 1 image below.</p></div>
+      <div class="section-head"><div><p class="kicker">DOWNLOADS</p><h2>Choose a version.</h2></div><p>Version 2 is a desktop source preview. For a bootable system, see <a href="#os-downloads">OS downloads</a>.</p></div>
 
       <article class="download-block" id="gui-download">
         <div><span class="platform">DEVELOPMENT PREVIEW · 2.0-DEV</span><h3>EmergentileGUI 2</h3><p>Linux desktop source · X11, GJS, GTK 3 and Wnck 3</p></div>
@@ -70,15 +70,32 @@
       </article>
 
       <details><summary>Install version 1</summary><p>From the folder containing the version 1 archive, run</p><code>tar -xzf emergentilegui-1-source.tar.gz<br>cd Emergentile<br>sudo make install-system</code></details>
-      <h3 class="legacy-os">EmergentileOS 1</h3>
-      <div id="os-downloads" class="os-table">
-        <div class="os-row os-heading"><span>Architecture</span><span>ISO</span><span>Disk image</span></div>
-        <div class="os-row recommended"><span><b>AMD64</b><small>Intel and AMD PCs · ISO/IMG hybrid · split GitHub download</small></span><a href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/emergentilegui-1-amd64.hybrid.part-00">Download part 1</a><a href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/emergentilegui-1-amd64.hybrid.part-01">Download part 2</a></div>
-        <div class="os-row"><span><b>ARM64</b><small>64-bit UEFI ARM systems · split GitHub download</small></span><a href="https://github.com/Emergentile/emergentile.github.io/releases/tag/v1.0">Get ISO parts</a><a href="https://github.com/Emergentile/emergentile.github.io/releases/tag/v1.0">Get IMG parts</a></div>
-      </div>
-      <p class="arm-note"><strong>AMD64:</strong> download both parts, then run <code>cat emergentilegui-1-amd64.hybrid.part-* &gt; emergentilegui-1-amd64.iso</code>. The resulting hybrid file can also be renamed to <code>.img</code> and written to USB. <a href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/emergentilegui-1-amd64.iso.sha256">Verify SHA-256</a> · <a href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/EMERGENTILE-AMD64-INSTRUCTIONS.txt">Full AMD64 instructions</a>.</p>
-      <p class="arm-note">ARM64 images target standards-compliant UEFI hardware. Raspberry Pi boards may require a board-specific boot image.</p>
-          <article class="download-block" id="koffiechess-download">
+      <section id="os-downloads" aria-labelledby="iso-heading">
+        <p class="kicker">BOOTABLE SYSTEM</p>
+        <h3 id="iso-heading">Download EmergentileOS</h3>
+        <div id="release-isos"></div>
+        <article class="download-block">
+          <div><span class="platform">VERSION 1 · AMD64</span><h3>Intel and AMD PCs</h3>
+          <p>This ISO contains Emergentile 1. Download both parts, then select them below.</p></div>
+          <div class="download-actions">
+            <a class="button primary" href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/emergentilegui-1-amd64.hybrid.part-00">Download part 1</a>
+            <a class="button secondary" href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/emergentilegui-1-amd64.hybrid.part-01">Download part 2</a>
+          </div>
+        </article>
+        <div class="iso-join">
+          <label for="iso-parts">Select both downloaded files</label>
+          <input id="iso-parts" type="file" multiple>
+          <p id="iso-status" role="status">Your browser joins the files on this device. No upload is needed.</p>
+          <a hidden class="button primary" id="save-iso" download="emergentilegui-1-amd64.iso">Save ISO</a>
+          <details><summary>Join the parts in a Linux terminal instead</summary>
+            <p>Open the download folder in a terminal and run</p>
+            <code>cat emergentilegui-1-amd64.hybrid.part-00 emergentilegui-1-amd64.hybrid.part-01 &gt; emergentilegui-1-amd64.iso</code>
+          </details>
+          <p>Before using the image, download its <a href="https://github.com/Emergentile/emergentile.github.io/releases/download/v1.0/emergentilegui-1-amd64.iso.sha256">SHA-256 checksum</a> and run <code>sha256sum -c emergentilegui-1-amd64.iso.sha256</code> in the same folder.</p>
+          <a href="https://github.com/Emergentile/emergentile.github.io/releases/tag/v1.0">Version 1 release and ARM64 files</a>
+        </div>
+      </section>
+      <article class="download-block" id="koffiechess-download">
         <div><span class="platform">PLAY IN YOUR BROWSER</span><h3>KoffieChess</h3><p>A cozy chess game with a beginner bot and local two-player mode. Download one HTML file and open it in your browser to play.</p></div>
         <div class="download-actions"><a class="button primary" href="https://emergentile.github.io/downloads/koffiechess.html" download="koffiechess.html">Download KoffieChess (.html)</a></div>
       </article>
@@ -121,7 +138,7 @@
 
   <footer><a class="wordmark" href="#top"><span class="mark">E</span><span>Emergentile</span></a><a href="https://emergentile.github.io/Emergentile/">Version 1 source</a><a class="guest-link" href="https://emergentile.github.io/EmergentileGuests.html"><img class="visitor-counter" data-src="https://hits.sh/emergentile.github.io/guests-20260825.svg?label=guests&amp;color=68796c&amp;style=flat-square" alt="Emergentile website guest count"> View guest log</a><p>The Emergentile Project</p><p>Version 2 · Development preview</p></footer>
   <div class="toast" id="toast" role="status">Commands copied</div>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
 

@@ -34,3 +34,14 @@ html[data-theme="dark"]{--paper:#151513;--ink:#f2eee5;--muted:#aaa49a;--line:rgb
 .install-command code,.arm-note code{white-space:normal;overflow-wrap:anywhere}
 
 .downloads details{margin:16px 0;overflow-wrap:anywhere}.downloads summary{cursor:pointer;font-weight:600}
+#os-downloads{margin:56px 0 40px}
+#iso-heading{font:400 clamp(26px,4vw,48px) 'Libre Baskerville',serif;margin:0 0 22px}
+#os-downloads .download-block{gap:18px;flex-wrap:wrap;margin-bottom:12px}
+#os-downloads .download-actions{flex-wrap:wrap}
+#os-downloads p{font-size:1rem;line-height:1.5;max-width:65ch}
+.iso-join{padding:clamp(16px,3vw,32px);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.iso-join label{display:block;font-weight:700;margin-bottom:12px}
+.iso-join input{font:inherit;max-width:100%}
+.iso-join input::file-selector-button{padding:10px 16px;border:0;border-radius:8px;margin-right:12px;cursor:pointer}
+.iso-join a:not(.button),.section-head p a{text-decoration:underline}
+#save-iso[hidden]{display:none}
