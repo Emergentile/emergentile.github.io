@@ -13,7 +13,7 @@
 <body>
   <header class="nav">
     <a class="wordmark" href="#top" aria-label="Emergentile home"><span class="mark">E</span><span>Emergentile</span></a>
-    <nav aria-label="Main navigation"><a href="#gui">GUI</a><a href="#os-downloads">OS ISO</a><a href="#contribute">Contribute</a><a href="#about">About</a><a href="#install">Preview</a></nav>
+    <nav aria-label="Main navigation"><a href="#gui">GUI</a><a href="#os-downloads">OS images</a><a href="#contribute">Contribute</a><a href="#about">About</a><a href="#install">Preview</a></nav>
     <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">☾</span></button><a class="nav-download" href="#downloads">Downloads</a></div>
   </header>
 
@@ -25,7 +25,7 @@
         <p class="lead">Pin your favorite apps, scroll between workspaces, and build a desktop widget of your own.</p>
         <div class="hero-actions">
           <a class="button primary" href="#gui-download">Get Emergentile 2</a>
-          <a class="button secondary" href="#os-downloads">Download OS ISO</a>
+          <a class="button secondary" href="#os-downloads">Download OS images</a>
         </div>
         <a class="legacy-link" href="#version-1">Looking for version 1? Go to Downloads ↓</a>
       </div>
@@ -46,7 +46,7 @@
           <span class="edition-number">02</span><div class="edition-icon dark">E</div>
           <p class="kicker">LIVE SYSTEM · DEVELOPMENT PREVIEW</p><h3>EmergentileOS 2</h3>
           <p>Try the Emergentile 2 desktop on a Debian live system with Firefox, Achulets and programmable Ownlets.</p>
-          <ul><li>One bootable ISO</li><li>64-bit Intel and AMD PCs</li><li>Live environment and installer</li></ul>
+          <ul><li>AMD64 ISO for Intel and AMD PCs</li><li>ARM64 IMG for UEFI devices</li><li>Live environment and installer</li></ul>
           <a class="text-link" href="#os-downloads">Download the OS <span>→</span></a>
         </article>
       </div>
@@ -74,14 +74,26 @@
         <p class="kicker">BOOTABLE SYSTEM</p>
         <h3 id="iso-heading">Download EmergentileOS</h3>
         <article class="download-block">
-          <div><span class="platform">2.0-DEV · AMD64</span><h3>EmergentileOS 2</h3>
+          <div><span class="platform">2.0-DEV · AMD64</span><h3>Intel and AMD PCs</h3>
           <p>One bootable Debian live image for 64-bit Intel and AMD PCs.</p></div>
           <div class="download-actions">
             <a class="button primary" href="https://github.com/Emergentile/emergentile.github.io/releases/download/os-2.0-dev-amd64/emergentileos-2.0-dev-amd64.iso">Download ISO</a>
             <a class="checksum" href="https://github.com/Emergentile/emergentile.github.io/releases/download/os-2.0-dev-amd64/emergentileos-2.0-dev-amd64.iso.sha256">SHA-256</a>
           </div>
         </article>
-        <details><summary>Verify the downloaded ISO</summary><p>Save the checksum alongside the ISO and run <code>sha256sum -c emergentileos-2.0-dev-amd64.iso.sha256</code> in your download folder.</p></details>
+        <article class="download-block" id="arm64-download">
+          <div><span class="platform">2.0-DEV · ARM64</span><h3>64-bit ARM devices</h3>
+          <p>Graphical live desktop for ARM64 UEFI systems with a text-mode Debian installer. Some boards, including Raspberry Pi models, may need separate firmware or a board-specific image.</p></div>
+          <div class="download-actions">
+            <a class="button primary" href="https://github.com/Emergentile/emergentile.github.io/releases/download/os-2.0-dev-arm64/emergentileos-2.0-dev-arm64.img">Download IMG</a>
+            <a class="checksum" aria-label="ARM64 IMG SHA-256 checksum" href="https://github.com/Emergentile/emergentile.github.io/releases/download/os-2.0-dev-arm64/emergentileos-2.0-dev-arm64.img.sha256">SHA-256</a>
+          </div>
+        </article>
+        <details><summary>Verify your download</summary>
+          <p>Save the matching checksum beside your image. In the download folder, run the command for your device.</p>
+          <p>AMD64 ISO<br><code>sha256sum -c emergentileos-2.0-dev-amd64.iso.sha256</code></p>
+          <p>ARM64 IMG<br><code>sha256sum -c emergentileos-2.0-dev-arm64.img.sha256</code></p>
+        </details>
         <p><a class="text-link" href="https://github.com/Emergentile/emergentile.github.io/releases/tag/v1.0">Earlier release · EmergentileOS 1</a></p>
       </section>
       <article class="download-block" id="koffiechess-download">
