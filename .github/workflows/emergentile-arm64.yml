@@ -33,6 +33,9 @@ jobs:
           sed -i '/^supertuxkart$/d' image-build/packages.common
           sed -i 's/"os_name": "EmergentileGUI"/"os_name": "EmergentileOS"/' image-build/default-edition.json
           sed -i 's/--mode debian/--mode debian --apt-recommends false/' image-build/build.sh
+          # Keep the full graphical live desktop and only the text Debian installer.
+          sed -i 's/--debian-installer-gui true/--debian-installer-gui false/' image-build/build.sh
+          grep -q -- '--debian-installer-gui false' image-build/build.sh
           printf '\nlightdm-gtk-greeter\ndbus-x11\nnetwork-manager-gnome\nxserver-xorg-input-libinput\n' >> image-build/packages.common
           cat >>image-build/010-emergentile.hook.chroot <<'LIGHTDM'
           mkdir -p /etc/lightdm/lightdm.conf.d
@@ -42,7 +45,11 @@ jobs:
           cd /work/output
           img=emergentileos-2.0-dev-arm64.img
           test -s "$img"
-          test "$(stat -c %s "$img")" -lt 2147483648
+          bytes=$(stat -c %s "$img")
+          if (( bytes >= 2147483648 )); then
+            echo "::error::ARM64 IMG size is $bytes bytes. Each GitHub release asset must be under 2147483648 bytes."
+            exit 1
+          fi
           xorriso -indev "$img" -report_el_torito plain > /tmp/boot.txt
           grep -q UEFI /tmp/boot.txt
           xorriso -osirrox on -indev "$img" -extract /live/filesystem.squashfs /tmp/filesystem.squashfs
@@ -60,4 +67,4 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/arm-build/output"
           img=emergentileos-2.0-dev-arm64.img
-          gh release create os-2.0-dev-arm64 "$img" "$img.sha256" --prerelease --target "$GITHUB_SHA" --title "EmergentileOS 2 developer preview · ARM64" --notes "Flashable Debian Trixie hybrid live image for ARM64 UEFI devices. Some boards require additional firmware. Experimental build. Verify the SHA-256 checksum before use. SuperTuxKart is available separately through the installer."
+          gh release create os-2.0-dev-arm64 "$img" "$img.sha256" --prerelease --target "$GITHUB_SHA" --title "EmergentileOS 2 developer preview · ARM64" --notes "Flashable Debian Trixie hybrid live image for ARM64 UEFI devices. Some boards require additional firmware. Graphical live desktop with a text-mode Debian installer. Experimental build. Verify the SHA-256 checksum before use. SuperTuxKart is available separately through the installer."
