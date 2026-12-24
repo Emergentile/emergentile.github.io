@@ -1,0 +1,61 @@
+name: Publish EmergentileOS 2 ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/emergentile-iso.yml']
+permissions:
+  contents: write
+concurrency: emergentile-os-2-amd64
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare verified desktop source
+        run: |
+          set -eu
+          cd downloads
+          echo 'adcc95d496351d5a517979db895497e8546fa0f0bd41137f2ddfc0792ee8ea2e  emergentilegui-2.0-dev-source.tar.gz' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/iso-build"
+          tar -xzf emergentilegui-2.0-dev-source.tar.gz -C "$RUNNER_TEMP/iso-build"
+      - name: Build Debian live image
+        run: |
+          docker run -i --rm --privileged -v "$RUNNER_TEMP/iso-build:/work" -w /work/Emergentile2 debian:trixie bash -euxo pipefail <<'BUILD'
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y live-build debootstrap rsync python3 xorriso isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin mtools dosfstools squashfs-tools ca-certificates
+          sed -i '/^supertuxkart$/d' image-build/packages.common
+          sed -i 's/"os_name": "EmergentileGUI"/"os_name": "EmergentileOS"/' image-build/default-edition.json
+          sed -i 's/--mode debian/--mode debian --apt-recommends false/' image-build/build.sh
+          printf '\nlightdm-gtk-greeter\ndbus-x11\nnetwork-manager-gnome\nxserver-xorg-input-libinput\n' >> image-build/packages.common
+          cat >>image-build/010-emergentile.hook.chroot <<'LIGHTDM'
+          mkdir -p /etc/lightdm/lightdm.conf.d
+          printf '[Seat:*]\nuser-session=emergentile\nautologin-session=emergentile\n' >/etc/lightdm/lightdm.conf.d/99-emergentile.conf
+          LIGHTDM
+          sh image-build/build.sh --arch amd64 --format iso --work /work/build --output /work/output
+          cd /work/output
+          iso=emergentileos-2.0-dev-amd64.iso
+          test -s "$iso"
+          test "$(stat -c %s "$iso")" -lt 2147483648
+          xorriso -indev "$iso" -report_el_torito plain > /tmp/boot.txt
+          grep -q BIOS /tmp/boot.txt
+          grep -q UEFI /tmp/boot.txt
+          xorriso -osirrox on -indev "$iso" -extract /live/filesystem.squashfs /tmp/filesystem.squashfs
+          unsquashfs -l /tmp/filesystem.squashfs >/tmp/contents
+          grep -q '/usr/local/share/emergentile/shell/ownlets.js$' /tmp/contents
+          grep -q '/usr/share/xsessions/emergentile.desktop$' /tmp/contents
+          sha256sum -c "$iso.sha256"
+          BUILD
+      - name: Publish single-file preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd "$RUNNER_TEMP/iso-build/output"
+          iso=emergentileos-2.0-dev-amd64.iso
+          gh release create os-2.0-dev-amd64 "$iso" "$iso.sha256" --prerelease --target "$GITHUB_SHA" --title "EmergentileOS 2 developer preview · AMD64" --notes "Debian Trixie live ISO for Intel and AMD PCs. Experimental build. Verify the SHA-256 checksum before use. SuperTuxKart is available separately through the installer."
