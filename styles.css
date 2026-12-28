@@ -39,3 +39,15 @@ html[data-theme="dark"]{--paper:#151513;--ink:#f2eee5;--muted:#aaa49a;--line:rgb
 #os-downloads .download-block{gap:18px;flex-wrap:wrap;margin-bottom:12px}
 #os-downloads .download-actions{flex-wrap:wrap}
 #os-downloads p{font-size:1rem;line-height:1.5;max-width:65ch}
+#software{scroll-margin-top:70px;padding-top:40px}
+#software h2{margin-bottom:32px}
+#software .download-block{display:grid;grid-template-columns:1fr auto;gap:24px;margin-top:16px;align-items:center}
+#software #picslides{grid-template-columns:auto 1fr auto}
+#software .download-block p{font-size:1rem;line-height:1.6;max-width:56ch}
+#software .download-actions{flex-direction:column;align-items:stretch;text-align:center}
+#software .checksum{text-decoration:underline;font-size:14px}
+.mobile-software{display:none}
+@media(max-width:1050px){.nav nav{gap:15px}}
+@media(max-width:850px){.mobile-software{display:inline;font-size:14px}.nav{padding:0 14px}.nav-actions{gap:10px}}
+@media(max-width:700px){#software #picslides,#software .download-block{grid-template-columns:1fr;padding:22px;gap:16px}}
+@media(max-width:440px){.nav .wordmark span:nth-child(2){display:none}}

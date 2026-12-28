@@ -8,13 +8,13 @@
   <title>Emergentile 2 — Linux desktop</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.dataset.theme=localStorage.getItem('emergentile-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <header class="nav">
     <a class="wordmark" href="#top" aria-label="Emergentile home"><span class="mark">E</span><span>Emergentile</span></a>
-    <nav aria-label="Main navigation"><a href="#gui">GUI</a><a href="#os-downloads">OS images</a><a href="#contribute">Contribute</a><a href="#about">About</a><a href="#install">Preview</a></nav>
-    <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">☾</span></button><a class="nav-download" href="#downloads">Downloads</a></div>
+    <nav aria-label="Main navigation"><a href="#gui">GUI</a><a href="#os-downloads">OS images</a><a href="#software">Software</a><a href="#contribute">Contribute</a><a href="#about">About</a><a href="#install">Preview</a></nav>
+    <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">☾</span></button><a class="mobile-software" href="#software">Software</a><a class="nav-download" href="#downloads">Downloads</a></div>
   </header>
 
   <main id="top">
@@ -96,12 +96,31 @@
         </details>
         <p><a class="text-link" href="https://github.com/Emergentile/emergentile.github.io/releases/tag/v1.0">Earlier release · EmergentileOS 1</a></p>
       </section>
+    </section>
+
+    <section id="software" class="downloads" aria-labelledby="software-title">
+      <p class="kicker">BY EMERGENTILE</p>
+      <h2 id="software-title">Software</h2>
+      <article class="download-block" id="picslides">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#202126"/>
+          <rect x="10" y="13" width="39" height="33" rx="6" fill="#85b9af" transform="rotate(-12 29 30)"/>
+          <rect x="15" y="20" width="40" height="32" rx="7" fill="#ffc086" stroke="#202126" stroke-width="3"/>
+          <path d="M30 27v18l15-9z" fill="#38241b"/>
+        </svg>
+        <div><span class="platform">SLIDESHOW EDITOR · 2.0</span><h3>PicSLides Studio</h3>
+          <p>Mix photos and videos with transitions, captions, drawings and your own soundtrack. Save an editable project or export a 720p video in supported browsers. Works offline.</p></div>
+        <div class="download-actions">
+          <a class="button primary" href="downloads/picslides.html">Open Studio</a>
+          <a class="checksum" href="downloads/picslides.html" download="PicSLides-Studio.html">Download HTML</a>
+        </div>
+      </article>
       <article class="download-block" id="koffiechess-download">
-        <div><span class="platform">PLAY IN YOUR BROWSER</span><h3>KoffieChess</h3><p>A cozy chess game with a beginner bot and local two-player mode. Download one HTML file and open it in your browser to play.</p></div>
+        <div><span class="platform">BROWSER GAME</span><h3>KoffieChess</h3><p>A cozy chess game with a beginner bot and local two-player mode. Download one HTML file and open it in your browser to play.</p></div>
         <div class="download-actions"><a class="button primary" href="https://emergentile.github.io/downloads/koffiechess.html" download="koffiechess.html">Download KoffieChess (.html)</a></div>
       </article>
 
-</section>
+    </section>
 
     <section class="features">
       <p class="kicker">INCLUDED</p><h2>Inside Emergentile 2.</h2>
